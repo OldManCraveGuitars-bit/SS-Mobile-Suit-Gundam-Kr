@@ -1,0 +1,15 @@
+{
+  "version": "V0.9",
+  "unit_tests": 10,
+  "unit_tests_passed": true,
+  "frozen_info_passed": true,
+  "frozen_gui_initialization_passed": true,
+  "frozen_actual_patch_passed": true,
+  "frozen_already_patched_input_rejected": true,
+  "frozen_existing_output_rejected": true,
+  "original_track1_sha256": "ae13a5c924c25f3483ae9b1a2a139b3e0985c0b4f0f9d059bf7024068cc79e33",
+  "patched_track1_sha256": "507be4191611eba07a73c64c3a1a89bea4598127f1628e60e79b26c2763b74ab",
+  "original_audio_track_preserved": true,
+  "all_stages_gameplay_validation": false,
+  "frozen_gui_visual_passed": true
+}

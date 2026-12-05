@@ -1,0 +1,12 @@
+{
+  "source": "NotoSansKR-VF.ttf",
+  "source_sha256": "018174e8cdd366aff67c8d366c7dc806a7babbe7f2819fc23b00d59f7b8353d0",
+  "output": "SaturnCreditsKR.ttf",
+  "sha256": "c273006d31a4ad6803974cbf61d1c0878bba6a7c9b6c78f10ad1c90be6507d1e",
+  "weight": 800,
+  "outline_scale_x": 1.4,
+  "bitmap_rescaling": false,
+  "native_credit_y_scale": 2,
+  "license": "NotoSansKR-OFL.txt",
+  "renamed": true
+}

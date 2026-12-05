@@ -1,0 +1,39 @@
+{
+  "version": "V0.9",
+  "game": "Mobile Suit Gundam (Japan)",
+  "platform": "Sega Saturn",
+  "disc_id": "T-13303G V1.000",
+  "sector_bytes": 2352,
+  "tracks": [
+    {
+      "source_name": "Mobile Suit Gundam (Japan) (Track 1).bin",
+      "source_bytes": 524178480,
+      "source_sha256": "ae13a5c924c25f3483ae9b1a2a139b3e0985c0b4f0f9d059bf7024068cc79e33",
+      "target_name": "Gundam-KR-Track01.bin",
+      "target_bytes": 524178480,
+      "target_sha256": "507be4191611eba07a73c64c3a1a89bea4598127f1628e60e79b26c2763b74ab"
+    },
+    {
+      "source_name": "Mobile Suit Gundam (Japan) (Track 2).bin",
+      "source_bytes": 1764000,
+      "source_sha256": "20b149d292750604557b1f1b6c55ef77d4e94694d63775d0f76032efc7c78695",
+      "target_name": "Gundam-KR-Track02.bin",
+      "target_bytes": 1764000,
+      "target_sha256": "20b149d292750604557b1f1b6c55ef77d4e94694d63775d0f76032efc7c78695"
+    }
+  ],
+  "cue": {
+    "name": "Gundam-KR.cue",
+    "text": "FILE \"Gundam-KR-Track01.bin\" BINARY\r\n  TRACK 01 MODE1/2352\r\n    INDEX 01 00:00:00\r\nFILE \"Gundam-KR-Track02.bin\" BINARY\r\n  TRACK 02 AUDIO\r\n    INDEX 00 00:00:00\r\n    INDEX 01 00:02:00\r\n",
+    "sha256": "27c162440ddbca59b2ac79d3e243173efd14539d34988f9b60582aa5da97907d"
+  },
+  "patch": {
+    "file": "sectors.bin.z",
+    "ranges": 37,
+    "changed_sectors": 1207,
+    "bytes": 1498527,
+    "sha256": "ff558d2ce0b7c3acb7869a388304ba1ce35a309e4a4a6e9928602951342f325c",
+    "uncompressed_bytes": 2839320,
+    "uncompressed_sha256": "4d025c877aa85d3e665db5fd6d6c4121dd31e4bbabfe6ff1ed676cf0ba9305d9"
+  }
+}
