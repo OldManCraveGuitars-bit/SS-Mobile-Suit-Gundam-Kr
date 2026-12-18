@@ -4,7 +4,7 @@
 
 - `patcher/patcher.py`: Windows GUI와 파일 검증·패치 엔진
 - `payload/manifest.json`: 지원 원본/완성 파일의 크기·SHA-256·CUE 정보
-- `payload/sectors.bin.z`: 수정된 1,211개 2,352바이트 섹터의 압축 변경분
+- `payload/sectors.bin.z`: 수정된 1,213개 2,352바이트 섹터의 압축 변경분
 - `tools/build_exe.py`: PyInstaller 단일 EXE 빌드
 - `tools/build_payload.py`: 로컬 원본과 한글판으로 변경분 재생성
 - `tests/test_patcher.py`: 원본 디스크 식별자와 배포 데이터, 가상 파일을 이용한 보존·오류 처리 테스트
@@ -22,7 +22,7 @@ python tools/build_exe.py
 
 빌드한 패처는 다음 경로에 생성됩니다.
 
-`dist/SS-Mobile-Suit-Gundam-Kr-V1.1-Patcher.exe`
+`dist/SS-Mobile-Suit-Gundam-Kr-V1.1-R2-Patcher.exe`
 
 빌드 환경에 따라 EXE 자체의 해시는 달라질 수 있습니다. 패치가 생성하는 CUE/BIN의 해시는 manifest와 일치해야 합니다.
 
@@ -41,9 +41,9 @@ python -m unittest discover -s tests -v
 GUI EXE이므로 명령행 결과는 `--report` JSON으로 받습니다.
 
 ```powershell
-.\dist\SS-Mobile-Suit-Gundam-Kr-V1.1-Patcher.exe --info --report info.json
-.\dist\SS-Mobile-Suit-Gundam-Kr-V1.1-Patcher.exe --check --source "original.cue" --report check.json
-.\dist\SS-Mobile-Suit-Gundam-Kr-V1.1-Patcher.exe --apply --source "original.cue" --output "new-output" --report result.json
+.\dist\SS-Mobile-Suit-Gundam-Kr-V1.1-R2-Patcher.exe --info --report info.json
+.\dist\SS-Mobile-Suit-Gundam-Kr-V1.1-R2-Patcher.exe --check --source "original.cue" --report check.json
+.\dist\SS-Mobile-Suit-Gundam-Kr-V1.1-R2-Patcher.exe --apply --source "original.cue" --output "new-output" --report result.json
 ```
 
 성공은 종료 코드 0, 오류는 2입니다. 대상 파일을 먼저 검증한 뒤 새 임시 폴더에서 작성하고, 완성 해시까지 일치하면 최종 폴더명으로 바꿉니다. 원본을 수정하거나 기존 결과물 폴더를 덮어쓰지 않습니다.

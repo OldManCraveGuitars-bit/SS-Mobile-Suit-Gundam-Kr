@@ -1,5 +1,5 @@
 {
-  "version": "V1.1",
+  "version": "V1.1-R2",
   "unit_tests": 11,
   "unit_tests_passed": true,
   "frozen_info_passed": true,
@@ -8,11 +8,11 @@
   "frozen_already_patched_input_rejected": true,
   "frozen_existing_output_rejected": true,
   "original_track1_sha256": "ae13a5c924c25f3483ae9b1a2a139b3e0985c0b4f0f9d059bf7024068cc79e33",
-  "patched_track1_sha256": "5f2c0a9eae5b92bfbafe951eaf12d3eec8b4966d11d3d3215c58db2055b8ccfd",
+  "patched_track1_sha256": "528d36f70d1866a7ec7061e7fd7ea41aba36bbc7a609a9e53c44a0c3a7891735",
   "original_audio_track_preserved": true,
   "all_stages_gameplay_validation": false,
   "physical_hardware_tested": false,
-  "exe_sha256": "516a117c421878e924a631ca7ac0cdd115eb3edc859163aa33186a284b5d9690",
+  "exe_sha256": "1359ce395a58f9eec745216bce16e7789e303cecb63e87550019aa6be144894a",
   "credits": {
     "lines": 209,
     "ending_screen_px": [
@@ -53,5 +53,27 @@
   },
   "untouched_movie_and_voice_files": 225,
   "caption_cues": 282,
-  "full_audio_listening_review": false
+  "full_audio_listening_review": false,
+  "only_changed_file_since_v11": "G_OP.BIN",
+  "previous_runtime_checks": "V1.1",
+  "title_menu": {
+    "emulator": "Beetle Saturn",
+    "rows_tested": [
+      2,
+      3
+    ],
+    "selected_rows_checked": 5,
+    "frame_center": [
+      160,
+      152
+    ],
+    "text_centers": [
+      159.5,
+      160,
+      160
+    ],
+    "text_group_center_y": 151.5,
+    "max_error_px": 0.5,
+    "colors_preserved": true
+  }
 }

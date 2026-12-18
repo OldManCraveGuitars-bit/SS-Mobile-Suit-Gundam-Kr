@@ -19,7 +19,7 @@ class PatcherTests(unittest.TestCase):
         (self.source/'Track 1.bin').write_bytes(self.a);(self.source/'Track 2.bin').write_bytes(self.b)
         self.cue=self.source/'게임.cue';self.cue.write_text('\ufeffFILE "Track 1.bin" BINARY\n TRACK 01 MODE1/2352\n INDEX 01 00:00:00\nFILE "Track 2.bin" BINARY\n TRACK 02 AUDIO\n INDEX 00 00:00:00\n INDEX 01 00:02:00\n',encoding='utf-8')
         self.raw=module.MAGIC+struct.pack('>IQI',1,2352,2352)+b'C'*2352
-        self.manifest=dict(version='V1.1',tracks=[dict(source_name=n,source_bytes=len(a),source_sha256=sha(a),target_name=n.replace(' ','-'),target_bytes=len(b),target_sha256=sha(b)) for n,a,b in [('Track 1.bin',self.a,self.target),('Track 2.bin',self.b,self.b)]],cue=dict(name='Gundam-KR.cue',text='generated cue\n',sha256=sha(b'generated cue\n')))
+        self.manifest=dict(version='V1.1-R2',tracks=[dict(source_name=n,source_bytes=len(a),source_sha256=sha(a),target_name=n.replace(' ','-'),target_bytes=len(b),target_sha256=sha(b)) for n,a,b in [('Track 1.bin',self.a,self.target),('Track 2.bin',self.b,self.b)]],cue=dict(name='Gundam-KR.cue',text='generated cue\n',sha256=sha(b'generated cue\n')))
         self.store(self.raw);self.patcher=module.Patcher(self.bundle);self.output=self.root/'한국어 결과'
     def store(self,raw):
         packed=zlib.compress(raw);(self.bundle/'payload/data.z').write_bytes(packed)

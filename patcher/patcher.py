@@ -14,7 +14,7 @@ import tempfile
 import threading
 import zlib
 
-VERSION = 'V1.1'
+VERSION = 'V1.1-R2'
 MAGIC = b'SSGKRP09'
 APP_NAME = '기동전사 건담 비공식 한글 패처 ' + VERSION
 OUTPUT_FOLDER = 'Mobile Suit Gundam-Kr-' + VERSION

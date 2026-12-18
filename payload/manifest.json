@@ -1,5 +1,5 @@
 {
-  "version": "V1.1",
+  "version": "V1.1-R2",
   "game": "Mobile Suit Gundam (Japan)",
   "platform": "Sega Saturn",
   "disc_id": "T-13303G V1.000",
@@ -11,7 +11,7 @@
       "source_sha256": "ae13a5c924c25f3483ae9b1a2a139b3e0985c0b4f0f9d059bf7024068cc79e33",
       "target_name": "Gundam-KR-Track01.bin",
       "target_bytes": 524178480,
-      "target_sha256": "5f2c0a9eae5b92bfbafe951eaf12d3eec8b4966d11d3d3215c58db2055b8ccfd"
+      "target_sha256": "528d36f70d1866a7ec7061e7fd7ea41aba36bbc7a609a9e53c44a0c3a7891735"
     },
     {
       "source_name": "Mobile Suit Gundam (Japan) (Track 2).bin",
@@ -30,10 +30,10 @@
   "patch": {
     "file": "sectors.bin.z",
     "ranges": 37,
-    "changed_sectors": 1211,
-    "bytes": 1504656,
-    "sha256": "a947b502c64cde1f0544974d89634f366be4bec426d73d95e0b97e158cefa95e",
-    "uncompressed_bytes": 2848728,
-    "uncompressed_sha256": "82afd04da23b57d2a36ea8530376a55066cd1c4b8a08b1b716d5223498d9dcf4"
+    "changed_sectors": 1213,
+    "bytes": 1507632,
+    "sha256": "b66abe8a68cb80c3bd5e24388f68e84815fc7ea8a30dc1e988fbf53d644f2c24",
+    "uncompressed_bytes": 2853432,
+    "uncompressed_sha256": "0d56ce5245c51935d34f981948b40d28cbd7fc0597fe7d4e877f099ddd01611d"
   }
 }
