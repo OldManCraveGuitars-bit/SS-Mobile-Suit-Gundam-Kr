@@ -30,7 +30,7 @@ def build(source,target,source2,target2,cue,output):
     tracks=[dict(source_name=a.name,source_bytes=a.stat().st_size,source_sha256=sha(a),target_name=b.name,target_bytes=b.stat().st_size,target_sha256=sha(b)) for a,b in [(source,target),(source2,target2)]]
     assert tracks[1]['source_sha256']==tracks[1]['target_sha256'],'Track2 must remain unchanged'
     cue_bytes=cue.read_bytes()
-    manifest=dict(version='V0.9',game='Mobile Suit Gundam (Japan)',platform='Sega Saturn',disc_id='T-13303G V1.000',
+    manifest=dict(version='V1.1',game='Mobile Suit Gundam (Japan)',platform='Sega Saturn',disc_id='T-13303G V1.000',
         sector_bytes=SECTOR,tracks=tracks,cue=dict(name=cue.name,text=cue_bytes.decode('utf-8'),sha256=hashlib.sha256(cue_bytes).hexdigest()),
         patch=dict(file='sectors.bin.z',ranges=len(rows),changed_sectors=changed,bytes=len(compressed),sha256=hashlib.sha256(compressed).hexdigest(),uncompressed_bytes=len(raw),uncompressed_sha256=hashlib.sha256(raw).hexdigest()))
     (output/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

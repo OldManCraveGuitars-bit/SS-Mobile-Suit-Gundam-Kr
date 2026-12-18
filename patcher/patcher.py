@@ -14,9 +14,9 @@ import tempfile
 import threading
 import zlib
 
-VERSION = 'V0.9'
+VERSION = 'V1.1'
 MAGIC = b'SSGKRP09'
-APP_NAME = '기동전사 건담 한글 패처 ' + VERSION
+APP_NAME = '기동전사 건담 비공식 한글 패처 ' + VERSION
 OUTPUT_FOLDER = 'Mobile Suit Gundam-Kr-' + VERSION
 BASE = Path(getattr(sys, '_MEIPASS', Path(__file__).resolve().parents[1]))
 CHUNK = 4 * 1024 * 1024
@@ -136,7 +136,7 @@ class Patcher:
         if shutil.disk_usage(ancestor).free < required:
             raise PatchError(f'저장 공간이 부족합니다. 약 {required//1024//1024+1}MiB 이상의 여유 공간이 필요합니다.')
         parent.mkdir(parents=True, exist_ok=True)
-        stage = Path(tempfile.mkdtemp(prefix='.ssgundam-v09-', dir=parent)).resolve()
+        stage = Path(tempfile.mkdtemp(prefix='.ssgundam-v11-', dir=parent)).resolve()
         try:
             for i, (path, track) in enumerate(zip(paths, self.tracks)):
                 h = hashlib.sha256(); done = 0
@@ -172,7 +172,7 @@ class Patcher:
             return {**result, 'output_directory':str(output), 'cue':str(output/cue['name'])}
         finally:
             if stage.exists():
-                assert stage.parent == parent.resolve() and stage.name.startswith('.ssgundam-v09-')
+                assert stage.parent == parent.resolve() and stage.name.startswith('.ssgundam-v11-')
                 shutil.rmtree(stage)
 
 
@@ -196,7 +196,7 @@ def gui(patcher: Patcher, self_check: Path|None = None):
         root.title_photo=photo;ttk.Label(head,image=photo).pack(side='left',padx=(0,18))
     heading=ttk.Frame(head);heading.pack(side='left',fill='x',expand=True)
     ttk.Label(heading,text='기동전사 건담',style='Header.TLabel').pack(anchor='w')
-    ttk.Label(heading,text='SEGA SATURN · 일본판 한글 패치 '+VERSION).pack(anchor='w',pady=(5,8))
+    ttk.Label(heading,text='SEGA SATURN · 비공식 한글화 정식 버전 '+VERSION).pack(anchor='w',pady=(5,8))
     ttk.Label(heading,text='원본을 확인한 뒤 새 CUE/BIN을 만듭니다.\n완성 파일의 SHA-256까지 자동으로 검사합니다.',justify='left').pack(anchor='w')
     source=tk.StringVar();output=tk.StringVar();status=tk.StringVar(value='원본 CUE 또는 Track 1 BIN을 선택해 주세요.')
     controls=[];busy=False;events=queue.Queue()

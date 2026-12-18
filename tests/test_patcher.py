@@ -7,6 +7,11 @@ spec=importlib.util.spec_from_file_location('patcher',ROOT/'patcher/patcher.py')
 sha=lambda b:hashlib.sha256(b).hexdigest()
 
 class PatcherTests(unittest.TestCase):
+    def test_release_manifest_and_payload(self):
+        patcher=module.Patcher(ROOT)
+        self.assertEqual(patcher.manifest['version'],module.VERSION)
+        self.assertEqual(patcher.manifest['disc_id'],'T-13303G V1.000')
+        self.assertEqual(len(patcher.payload()),patcher.manifest['patch']['ranges'])
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.root=Path(self.temp.name)
         self.bundle=self.root/'bundle';(self.bundle/'payload').mkdir(parents=True);self.source=self.root/'일본판 원본';self.source.mkdir()
@@ -14,7 +19,7 @@ class PatcherTests(unittest.TestCase):
         (self.source/'Track 1.bin').write_bytes(self.a);(self.source/'Track 2.bin').write_bytes(self.b)
         self.cue=self.source/'게임.cue';self.cue.write_text('\ufeffFILE "Track 1.bin" BINARY\n TRACK 01 MODE1/2352\n INDEX 01 00:00:00\nFILE "Track 2.bin" BINARY\n TRACK 02 AUDIO\n INDEX 00 00:00:00\n INDEX 01 00:02:00\n',encoding='utf-8')
         self.raw=module.MAGIC+struct.pack('>IQI',1,2352,2352)+b'C'*2352
-        self.manifest=dict(version='V0.9',tracks=[dict(source_name=n,source_bytes=len(a),source_sha256=sha(a),target_name=n.replace(' ','-'),target_bytes=len(b),target_sha256=sha(b)) for n,a,b in [('Track 1.bin',self.a,self.target),('Track 2.bin',self.b,self.b)]],cue=dict(name='Gundam-KR.cue',text='generated cue\n',sha256=sha(b'generated cue\n')))
+        self.manifest=dict(version='V1.1',tracks=[dict(source_name=n,source_bytes=len(a),source_sha256=sha(a),target_name=n.replace(' ','-'),target_bytes=len(b),target_sha256=sha(b)) for n,a,b in [('Track 1.bin',self.a,self.target),('Track 2.bin',self.b,self.b)]],cue=dict(name='Gundam-KR.cue',text='generated cue\n',sha256=sha(b'generated cue\n')))
         self.store(self.raw);self.patcher=module.Patcher(self.bundle);self.output=self.root/'한국어 결과'
     def store(self,raw):
         packed=zlib.compress(raw);(self.bundle/'payload/data.z').write_bytes(packed)
@@ -53,10 +58,10 @@ class PatcherTests(unittest.TestCase):
     def test_disk_full_does_not_leave_partial_output(self):
         with patch.object(module.shutil,'disk_usage',return_value=type('Usage',(),{'free':0})()):
             with self.assertRaisesRegex(module.PatchError,'공간'):self.patcher.apply(self.cue,self.output)
-        self.assertFalse(self.output.exists());self.assertFalse(list(self.root.glob('.ssgundam-v09-*')))
+        self.assertFalse(self.output.exists());self.assertFalse(list(self.root.glob('.ssgundam-v11-*')))
     def test_failed_target_hash_cleans_staging(self):
         self.patcher.manifest['tracks'][0]['target_sha256']='0'*64
         with self.assertRaisesRegex(module.PatchError,'결과의 SHA'):self.patcher.apply(self.cue,self.output)
-        self.assertFalse(self.output.exists());self.assertFalse(list(self.root.glob('.ssgundam-v09-*')))
+        self.assertFalse(self.output.exists());self.assertFalse(list(self.root.glob('.ssgundam-v11-*')))
 
 if __name__=='__main__':unittest.main()

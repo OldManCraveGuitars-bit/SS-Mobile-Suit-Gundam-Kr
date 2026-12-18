@@ -4,3 +4,4 @@
 *.json text eol=lf
 *.png binary
 *.z binary
+SHA256SUMS.txt text eol=lf
