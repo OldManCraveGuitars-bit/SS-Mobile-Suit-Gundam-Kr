@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/images/title.png" alt="기동전사 건담 한글 타이틀 화면" width="650"></p>
 
-# 기동전사 건담 · 비공식 한글화 정식 버전 V1.1
+# 기동전사 건담 · 비공식 한글화 정식 버전 V1.1 R2
 
 세가 새턴 일본판 **Mobile Suit Gundam (Japan)** · **T-13303G V1.000**
 
@@ -8,11 +8,11 @@
 
 **[V1.1 R2 패처 받기](https://github.com/OldManCraveGuitars-bit/SS-Mobile-Suit-Gundam-Kr/releases/download/V1.1/SS-Mobile-Suit-Gundam-Kr-V1.1-R2-Patcher.exe) · [사용법 포함 ZIP](https://github.com/OldManCraveGuitars-bit/SS-Mobile-Suit-Gundam-Kr/releases/download/V1.1/SS-Mobile-Suit-Gundam-Kr-V1.1-R2.zip)**
 
-R2는 타이틀 메뉴의 글자를 창 가운데에 맞춘 수정본입니다. 이어하기가 있을 때와 없을 때의 가로·세로 정렬을 모두 조정했습니다. 기존 V1.1 파일도 보존했습니다. 새로 받으실 때는 파일명에 **R2**가 있는 파일을 선택하세요.
+V1.1 R2에서는 타이틀 메뉴에 ‘이어하기’가 표시되는 경우와 표시되지 않는 경우 모두 글자가 창 가운데에 오도록 조정했습니다.
 
-[전체 릴리스](https://github.com/OldManCraveGuitars-bit/SS-Mobile-Suit-Gundam-Kr/releases/tag/V1.1) · [R2 해시](SHA256SUMS.txt) · [첫 배포판 안내](https://github.com/OldManCraveGuitars-bit/SS-Mobile-Suit-Gundam-Kr/tree/V1.1)
+[전체 릴리스](https://github.com/OldManCraveGuitars-bit/SS-Mobile-Suit-Gundam-Kr/releases/tag/V1.1) · [R2 해시](SHA256SUMS.txt)
 
-## V1.1에서 달라진 점
+## 주요 변경 사항
 
 - 타이틀 로고의 한글 비율과 은빛 입체감을 다듬고 대사 15곳과 자막 66곳을 교정했습니다.
 - 전투 중 START를 누르면 다시하기, 저장하기, 나가기, 타이틀 화면으로 이동하는 메뉴가 열립니다.
